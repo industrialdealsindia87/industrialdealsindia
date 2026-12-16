@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndustrialDealsIndia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f6fa;color:#172536}
+header{background:#10243a;color:white;padding:22px;text-align:center}
+header h2{margin:0}
+.hero{background:#173f63;color:white;text-align:center;padding:55px 15px}
+.hero h1{font-size:34px}
+button,.btn{background:#f28c28;color:#172536;padding:13px 20px;border:0;border-radius:7px;font-weight:bold;text-decoration:none;display:inline-block;cursor:pointer}
+main{max-width:950px;margin:auto;padding:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:10px}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #bbb;border-radius:6px}
+footer{background:#10243a;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h2>IndustrialDealsIndia</h2>
+<p>Industrial Products | Tools | Safety Supplies</p>
+</header>
+<section class="hero">
+<h1>Welcome to IndustrialDealsIndia</h1>
+<p>Your Industrial Products & Supplies Partner</p>
+<a class="btn" href="#contact">Get Best Deals</a>
+</section>
+<main>
+<h2>Our Product Categories</h2>
+<div class="grid">
+<div class="card"><h3>🦺 Safety Products</h3><p>Safety Shoes, Helmets, Gloves, Masks</p></div>
+<div class="card"><h3>🛠️ Industrial Tools</h3><p>Workshop Tools and Tool Kits</p></div>
+<div class="card"><h3>📏 Measuring Tools</h3><p>Vernier, Micrometer and Gauges</p></div>
+<div class="card"><h3>⚡ Electrical Supplies</h3><p>Electrical and Maintenance Products</p></div>
+</div>
+<section id="contact">
+<h2>Send Your Enquiry</h2>
+<input id="name" placeholder="Your Name">
+<input id="product" placeholder="Product Required">
+<input id="qty" placeholder="Quantity">
+<input id="city" placeholder="Your City">
+<button onclick="sendWhatsApp()">Send Enquiry on WhatsApp</button>
+<p>Email: pramodkurkute87@gmail.com</p>
+<p>WhatsApp: 9766901987</p>
+</section>
+</main>
+<footer>© 2026 IndustrialDealsIndia</footer>
+<script>
+function sendWhatsApp(){
+let n=document.getElementById('name').value;
+let p=document.getElementById('product').value;
+let q=document.getElementById('qty').value;
+let c=document.getElementById('city').value;
+if(!n||!p){alert('Enter your name and product');return;}
+let msg=`Hello, I am ${n}. Product: ${p}. Quantity: ${q}. City: ${c}. Please share details.`;
+window.open('https://wa.me/919766901987?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
