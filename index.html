@@ -4,132 +4,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IndustrialDealsIndia</title>
+<title>IndustrialDealsIndia | Industrial Products</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f3f6fa;color:#172536}
-header{background:#10243a;color:white;padding:22px;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172536}
+header{background:#10243a;color:white;text-align:center;padding:22px}
 header h2{margin:0}
-.hero{background:#173f63;color:white;text-align:center;padding:55px 15px}
-.hero h1{font-size:34px}
-button,.btn{background:#f28c28;color:#172536;padding:13px 20px;border:0;border-radius:7px;font-weight:bold;text-decoration:none;display:inline-block;cursor:pointer}
-main{max-width:950px;margin:auto;padding:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:10px}
-input{width:100%;padding:13px;margin:7px 0;border:1px solid #bbb;border-radius:6px}
-footer{background:#10243a;color:white;text-align:center;padding:25px}
+.hero{background:#173f63;color:white;text-align:center;padding:35px 15px}
+.hero h1{font-size:30px}
+main{max-width:1100px;margin:auto;padding:20px}
+.searchbox{background:white;padding:15px;border-radius:10px;margin:20px 0}
+input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:6px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:white;padding:16px;border-radius:10px;box-shadow:0 2px 7px #ddd}
+.card h3{font-size:17px;min-height:40px}
+.card p{font-size:14px;color:#536273;min-height:35px}
+.btn{display:inline-block;background:#f28c28;color:#172536;padding:11px 14px;border-radius:6px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.whatsapp{background:#168b50;color:white}
+.small{font-size:11px;color:#555}
+#count{font-weight:bold;margin:12px 0}
+.categories{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.catbtn{background:#173f63;color:white;padding:9px 12px;border:0;border-radius:6px;cursor:pointer}
+footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:30px}
 </style>
 </head>
 <body>
+
 <header>
 <h2>IndustrialDealsIndia</h2>
 <p>Industrial Products | Tools | Safety Supplies</p>
 </header>
+
 <section class="hero">
 <h1>Welcome to IndustrialDealsIndia</h1>
 <p>Your Industrial Products & Supplies Partner</p>
-<a class="btn" href="#contact">Get Best Deals</a>
+<a class="btn" href="#catalogue">Explore Products</a>
 </section>
+
 <main>
-<h2>Our Product Categories</h2>
-<div class="grid">
-<div class="card"><h3>🦺 Safety Products</h3><p>Safety Shoes, Helmets, Gloves, Masks</p></div>
-<div class="card"><h3>🛠️ Industrial Tools</h3><p>Workshop Tools and Tool Kits</p></div>
-<div class="card"><h3>📏 Measuring Tools</h3><p>Vernier, Micrometer and Gauges</p></div>
-<div class="card"><h3>⚡ Electrical Supplies</h3><p>Electrical and Maintenance Products</p></div>
+<h2>Product Catalogue</h2>
+<p>Find industrial products, tools and factory supplies.</p>
+
+<div class="searchbox">
+<input id="search" type="search" placeholder="Search products... e.g. Safety Shoes">
+<select id="category">
+<option value="All">All Categories</option>
+</select>
+<div id="count">Loading products...</div>
 </div>
-<section id="contact">
+
+<h3>Shop by Category</h3>
+<div class="categories" id="categoryButtons"></div>
+
+<div id="catalogue" class="grid"></div>
+
+<section id="contact" class="searchbox" style="margin-top:30px">
 <h2>Send Your Enquiry</h2>
 <input id="name" placeholder="Your Name">
 <input id="product" placeholder="Product Required">
 <input id="qty" placeholder="Quantity">
 <input id="city" placeholder="Your City">
-<button onclick="sendWhatsApp()">Send Enquiry on WhatsApp</button>
+<button class="btn whatsapp" onclick="sendWhatsApp()">Send Enquiry on WhatsApp</button>
 <p>Email: pramodkurkute87@gmail.com</p>
 <p>WhatsApp: 9766901987</p>
 </section>
+
+<p class="small">As an Amazon Associate I earn from qualifying purchases.</p>
 </main>
-<footer>© 2026 IndustrialDealsIndia</footer>
+
+<footer>© 2026 IndustrialDealsIndia | Industrial Products & Supplies</footer>
+
 <script>
+const products = [
+["Safety Shoes","Safety Products","Industrial safety footwear","https://link.amazon/B0hyoaDtb"],
+["Safety Gloves","Safety Products","Industrial hand protection","https://link.amazon/B08Hew3gp"],
+["Safety Helmet","Safety Products","Factory and construction helmet","https://link.amazon/B07hyNIp5"],
+["Safety Face Mask","Safety Products","Protective face mask"],
+["Ear Plugs","Safety Products","Hearing protection"],
+["Face Shield","Safety Products","Face protection shield"],
+["Reflective Safety Jacket","Safety Products","High visibility jacket"],
+["Safety Goggles","Safety Products","Industrial eye protection"],
+["Industrial Gumboots","Safety Products","Waterproof safety footwear"],
+["Safety Harness","Safety Products","Working at height safety"],
+
+["Screwdriver Set","Hand Tools","Industrial screwdriver kit"],
+["Spanner Set","Hand Tools","Combination spanner set"],
+["Allen Key Set","Hand Tools","Hex key tool set"],
+["Pliers Set","Hand Tools","Industrial pliers"],
+["Adjustable Wrench","Hand Tools","Adjustable hand wrench"],
+["Socket Set","Hand Tools","Socket and ratchet set"],
+["Hammer","Hand Tools","Workshop hammer"],
+["Pipe Wrench","Hand Tools","Heavy duty pipe wrench"],
+["Cutting Pliers","Hand Tools","Wire cutting pliers"],
+["Industrial Hand Tools","Hand Tools","Tools for factory and workshop","https://link.amazon/B0e0sFtMN"],
+
+["Digital Vernier Caliper","Measuring Instruments","Precision measuring instrument","https://link.amazon/B0eAxBruk"],
+["Outside Micrometer","Measuring Instruments","Precision outside micrometer"],
+["Dial Gauge","Measuring Instruments","Dial indicator gauge"],
+["Digital Height Gauge","Measuring Instruments","Height measurement tool"],
+["Feeler Gauge","Measuring Instruments","Gap measurement gauge"],
+["Steel Measuring Tape","Measuring Instruments","Industrial measuring tape"],
+["Digital Multimeter","Measuring Instruments","Electrical measurement meter"],
+["Bore Gauge","Measuring Instruments","Internal bore measurement"],
+["Thread Pitch Gauge","Measuring Instruments","Thread measurement tool"],
+["Try Square","Measuring Instruments","Workshop angle measuring tool"],
+
+["Angle Grinder","Power Tools","Industrial grinding machine"],
+["Drill Machine","Power Tools","Electric drilling machine"],
+["Impact Wrench","Power Tools","Industrial impact wrench"],
+["Bench Grinder","Power Tools","Workshop bench grinder"],
+["Jigsaw Machine","Power Tools","Electric cutting tool"],
+["Circular Saw","Power Tools","Power cutting machine"],
+["Rotary Hammer","Power Tools","Heavy duty drilling tool"],
+["Heat Gun","Power Tools","Industrial heat gun"],
+["Die Grinder","Power Tools","Precision grinding tool"],
+["Electric Screwdriver","Power Tools","Electric fastening tool"],
+
+["Pneumatic Air Gun","Pneumatic & Hydraulics","Compressed air cleaning gun"],
+["Air Compressor","Pneumatic & Hydraulics","Industrial air compressor"],
+["PU Air Pipe","Pneumatic & Hydraulics","Pneumatic tubing"],
+["Pneumatic Cylinder","Pneumatic & Hydraulics","Automation cylinder"],
+["Solenoid Valve","Pneumatic & Hydraulics","Pneumatic control valve"],
+["FRL Unit","Pneumatic & Hydraulics","Filter regulator lubricator"],
+["Hydraulic Hose","Pneumatic & Hydraulics","Hydraulic pressure hose"],
+["Hydraulic Jack","Pneumatic & Hydraulics","Lifting equipment"],
+["Pressure Gauge","Pneumatic & Hydraulics","Pressure measurement gauge"],
+["Quick Coupler","Pneumatic & Hydraulics","Air hose connector"],
+
+["Ball Bearing","Bearings & Fasteners","Industrial ball bearing"],
+["Taper Roller Bearing","Bearings & Fasteners","Roller bearing"],
+["Pillow Block Bearing","Bearings & Fasteners","Mounted bearing unit"],
+["Hex Bolt","Bearings & Fasteners","Industrial hex bolts"],
+["Nuts and Bolts Set","Bearings & Fasteners","Fastener assortment"],
+["Plain Washer","Bearings & Fasteners","Industrial washers"],
+["Threaded Rod","Bearings & Fasteners","Threaded fastening rod"],
+["Circlip Set","Bearings & Fasteners","Retaining rings"],
+["Dowel Pin","Bearings & Fasteners","Precision locating pins"],
+["Bearing Puller","Bearings & Fasteners","Bearing removal tool"],
+
+["Digital Clamp Meter","Electrical & Maintenance","Electrical testing instrument"],
+["Industrial LED Light","Electrical & Maintenance","Factory lighting"],
+["MCB Circuit Breaker","Electrical & Maintenance","Electrical protection"],
+["Contactor","Electrical & Maintenance","Industrial electrical contactor"],
+["Relay","Electrical & Maintenance","Control relay"],
+["Cable Ties","Electrical & Maintenance","Cable management ties"],
+["Electrical Wire","Electrical & Maintenance","Industrial electrical cable"],
+["Extension Board","Electrical & Maintenance","Workshop power extension"],
+["Soldering Iron","Electrical & Maintenance","Electrical repair tool"],
+["Insulation Tape","Electrical & Maintenance","Electrical insulation tape"],
+
+["Machine Oil","Lubricants & Consumables","Industrial lubricating oil"],
+["Grease Gun","Lubricants & Consumables","Grease application tool"],
+["Industrial Grease","Lubricants & Consumables","Machine bearing grease"],
+["WD Type Spray","Lubricants & Consumables","Maintenance spray"],
+["Cutting Oil","Lubricants & Consumables","Metal cutting lubricant"],
+["Coolant Concentrate","Lubricants & Consumables","Machining coolant"],
+["Cleaning Cloth","Lubricants & Consumables","Workshop cleaning cloth"],
+["Abrasive Paper","Lubricants & Consumables","Surface finishing paper"],
+["Grinding Wheel","Lubricants & Consumables","Grinding consumable"],
+["Cutting Wheel","Lubricants & Consumables","Metal cutting disc"],
+
+["Welding Machine","Welding & Fabrication","Industrial welding equipment"],
+["Welding Helmet","Welding & Fabrication","Welding face protection"],
+["Welding Gloves","Welding & Fabrication","Heat resistant gloves"],
+["Welding Rod","Welding & Fabrication","Welding electrodes"],
+["Welding Cable","Welding & Fabrication","Welding power cable"],
+["Welding Holder","Welding & Fabrication","Electrode holder"],
+["Welding Clamp","Welding & Fabrication","Fabrication clamp"],
+["Wire Brush","Welding & Fabrication","Metal cleaning brush"],
+["Chipping Hammer","Welding & Fabrication","Welding slag removal"],
+["Welding Apron","Welding & Fabrication","Welding body protection"],
+
+["Tool Box","Workshop & Storage","Industrial tool storage box"],
+["Tool Trolley","Workshop & Storage","Workshop tool trolley"],
+["Work Bench","Workshop & Storage","Industrial workbench"],
+["Storage Rack","Workshop & Storage","Warehouse storage rack"],
+["Plastic Storage Bin","Workshop & Storage","Parts storage bin"],
+["Material Handling Trolley","Workshop & Storage","Factory material trolley"],
+["Ladder","Workshop & Storage","Industrial access ladder"],
+["Workshop Stool","Workshop & Storage","Industrial workshop stool"],
+["Parts Tray","Workshop & Storage","Small parts organizer"],
+["Safety Sign Board","Workshop & Storage","Industrial safety signage"]
+];
+
+const categories = [...new Set(products.map(p=>p[1]))];
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const catalogue = document.getElementById("catalogue");
+
+categories.forEach(c=>{
+ let option=document.createElement("option");
+ option.value=c;
+ option.textContent=c;
+ category.appendChild(option);
+
+ let button=document.createElement("button");
+ button.className="catbtn";
+ button.textContent=c;
+ button.onclick=()=>{category.value=c;renderProducts();};
+ document.getElementById("categoryButtons").appendChild(button);
+});
+
+function renderProducts(){
+ const term=search.value.toLowerCase();
+ const selected=category.value;
+ const filtered=products.filter(p=>
+  (selected==="All"||p[1]===selected) &&
+  p.slice(0,3).join(" ").toLowerCase().includes(term)
+ );
+
+ document.getElementById("count").textContent=
+ "Showing "+filtered.length+" of "+products.length+" products";
+
+ catalogue.innerHTML="";
+ filtered.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const title=document.createElement("h3");
+  title.textContent=p[0];
+
+  const cat=document.createElement("p");
+  cat.textContent=p[1];
+
+  const desc=document.createElement("p");
+  desc.textContent=p[2];
+
+  const link=document.createElement("a");
+  link.className="btn "+(p[3]?"":"whatsapp");
+  link.target="_blank";
+  link.rel="nofollow sponsored noopener";
+  link.textContent=p[3]?"Buy on Amazon":"Enquire on WhatsApp";
+
+  if(p[3]){
+   link.href=p[3];
+  }else{
+   link.href="https://wa.me/919766901987?text="+encodeURIComponent(
+    "Hello, I need details for "+p[0]+". Please share price and availability."
+   );
+  }
+
+  card.append(title,cat,desc,link);
+  catalogue.appendChild(card);
+ });
+}
+
+search.addEventListener("input",renderProducts);
+category.addEventListener("change",renderProducts);
+renderProducts();
+
 function sendWhatsApp(){
-let n=document.getElementById('name').value;
-let p=document.getElementById('product').value;
-let q=document.getElementById('qty').value;
-let c=document.getElementById('city').value;
-if(!n||!p){alert('Enter your name and product');return;}
-let msg=`Hello, I am ${n}. Product: ${p}. Quantity: ${q}. City: ${c}. Please share details.`;
-window.open('https://wa.me/919766901987?text='+encodeURIComponent(msg),'_blank');
+ const n=document.getElementById("name").value.trim();
+ const p=document.getElementById("product").value.trim();
+ const q=document.getElementById("qty").value.trim();
+ const c=document.getElementById("city").value.trim();
+
+ if(!n||!p){
+  alert("Enter your name and product");
+  return;
+ }
+
+ const msg=`Hello, I am ${n}. Product: ${p}. Quantity: ${q}. City: ${c}. Please share details.`;
+ window.open("https://wa.me/919766901987?text="+encodeURIComponent(msg),"_blank");
 }
 </script>
-  <section style="padding:25px;text-align:center;background:#f4f7fb;">
-  <h2>Safety Shoes</h2>
-  <p>Industrial Safety Shoes – Shop Online</p>
-  <a href="https://link.amazon/B0hyoaDtb"
-     target="_blank"
-     rel="nofollow sponsored noopener"
-     style="background:#ff9900;color:#111;padding:12px 25px;
-     text-decoration:none;border-radius:6px;font-weight:bold;">
-     Buy Now on Amazon
-  </a>
-  <p style="font-size:12px;margin-top:15px;">
-    As an Amazon Associate I earn from qualifying purchases.
-  </p>
-  </section>
-  <section style="padding:25px;text-align:center;background:#f4f7fb;">
-  <h2>Industrial Safety Gloves</h2>
-  <p>Safety Gloves for Factory and Workshop Use</p>
-  <a href="https://link.amazon/B08Hew3gp"
-     target="_blank"
-     rel="nofollow sponsored noopener"
-     style="background:#ff9900;color:#111;padding:12px 25px;
-     text-decoration:none;border-radius:6px;font-weight:bold;">
-     Buy Now on Amazon
-  </a>
-  <p style="font-size:12px;">
-    As an Amazon Associate I earn from qualifying purchases.
-  </p>
-  </section>
-  <section style="padding:25px;text-align:center;background:#f4f7fb;">
-  <h2>Industrial Safety Helmet</h2>
-  <p>Safety Helmet for Factory and Construction Use</p>
-  <a href="https://link.amazon/B07hyNIp5"
-     target="_blank"
-     rel="nofollow sponsored noopener"
-     style="background:#ff9900;color:#111;padding:12px 25px;
-     text-decoration:none;border-radius:6px;font-weight:bold;">
-     Buy Now on Amazon
-  </a>
-  <p style="font-size:12px;">
-    As an Amazon Associate I earn from qualifying purchases.
-  </p>
-  </section>
 </body>
-  <section style="padding:25px;text-align:center;background:#f4f7fb;">
-  <h2>Digital Vernier Caliper</h2>
-  <p>Precision Measuring Instrument for Industrial Use</p>
-  <a href="https://link.amazon/B0eAxBruk"
-     target="_blank"
-     rel="nofollow sponsored noopener"
-     style="background:#ff9900;color:#111;padding:12px 25px;
-     text-decoration:none;border-radius:6px;font-weight:bold;">
-     Buy Now on Amazon
-  </a>
-  <p style="font-size:12px;">
-    As an Amazon Associate I earn from qualifying purchases.
-  </p>
-  </section>
-  <section style="padding:25px;text-align:center;background:#f4f7fb;">
-  <h2>Industrial Hand Tools</h2>
-  <p>Tools for Factory, Workshop and Maintenance</p>
-  <a href="https://link.amazon/B0e0sFtMN"
-     target="_blank"
-     rel="nofollow sponsored noopener"
-     style="background:#ff9900;color:#111;padding:12px 25px;
-     text-decoration:none;border-radius:6px;font-weight:bold;">
-     Buy Now on Amazon
-  </a>
-  <p style="font-size:12px;">
-    As an Amazon Associate I earn from qualifying purchases.
-  </p>
-  </section>
 </html>
