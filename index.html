@@ -36,7 +36,7 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
 <meta name="keywords" content="industrial products, industrial tools, safety products, hand tools, measuring instruments, factory supplies, industrial suppliers India">
 
 <meta name="robots" content="index, follow">
-
+k
 <link rel="canonical" href="https://industrialdealsindia87.github.io/industrialdealsindia/">
 
 <meta property="og:title" content="IndustrialDealsIndia | Industrial Products">
@@ -92,9 +92,9 @@ footer{background:#10243a;color:white;text-align:center;padding:25px;margin-top:
 
 <script>
 const products = [
-["Safety Shoes","Safety Products","Industrial safety footwear","https://link.amazon/B0hyoaDtb"],
-["Safety Gloves","Safety Products","Industrial hand protection","https://link.amazon/B08Hew3gp"],
-["Safety Helmet","Safety Products","Factory and construction helmet","https://link.amazon/B07hyNIp5"],
+["Safety Shoes","Safety Products","Industrial safety footwear"],
+["Safety Gloves","Safety Products","Industrial hand protection"],
+ ["Safety Helmet","Safety Products","Factory and construction helmet"],
 ["Safety Face Mask","Safety Products","Protective face mask"],
 ["Ear Plugs","Safety Products","Hearing protection"],
 ["Face Shield","Safety Products","Face protection shield"],
@@ -112,9 +112,9 @@ const products = [
 ["Hammer","Hand Tools","Workshop hammer"],
 ["Pipe Wrench","Hand Tools","Heavy duty pipe wrench"],
 ["Cutting Pliers","Hand Tools","Wire cutting pliers"],
-["Industrial Hand Tools","Hand Tools","Tools for factory and workshop","https://link.amazon/B0e0sFtMN"],
+["Industrial Hand Tools","Hand Tools","Tools for factory and workshop"],
 
-["Digital Vernier Caliper","Measuring Instruments","Precision measuring instrument","https://link.amazon/B0eAxBruk"],
+["Digital Vernier Caliper","Measuring Instruments","Precision measuring instrument"],
 ["Outside Micrometer","Measuring Instruments","Precision outside micrometer"],
 ["Dial Gauge","Measuring Instruments","Dial indicator gauge"],
 ["Digital Height Gauge","Measuring Instruments","Height measurement tool"],
@@ -235,7 +235,19 @@ function renderProducts(){
  catalogue.innerHTML="";
  filtered.forEach(p=>{
   const card=document.createElement("div");
-  card.className="card";
+card.className="card";
+
+if(p[0]==="Safety Shoes"){
+ const img=document.createElement("img");
+ img.src="safety-shoes.webp";
+ img.alt="Industrial Safety Shoes";
+ img.loading="lazy";
+ img.style.width="100%";
+ img.style.height="160px";
+ img.style.objectFit="contain";
+ img.style.marginBottom="10px";
+ card.appendChild(img);
+}
 
   const title=document.createElement("h3");
   title.textContent=p[0];
